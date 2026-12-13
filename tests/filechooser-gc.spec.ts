@@ -13,7 +13,12 @@ for (const keepReference of [false, true]) {
             (window as any).keep = input;
           input.click();
         })();
-        (window as any).gc();
+        let junk: number[][] = [];
+        for (let i = 0; i < 400; i++) {
+          junk.push(new Array(250_000).fill(i));
+          if (junk.length > 8)
+            junk = [];
+        }
       };
     }, keepReference);
     const chooserPromise = page.waitForEvent('filechooser', { timeout: 5_000 });
